@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: microteaching2-poster-lab
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /health
+    envVars:
+      - key: TEACHER_PASSWORD
+        sync: false
